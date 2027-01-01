@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="cap" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#c384ff"/>
+      <stop offset=".5" stop-color="#8748d4"/>
+      <stop offset="1" stop-color="#4e2386"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0cc"/>
+      <stop offset="1" stop-color="#f5c694"/>
+    </linearGradient>
+  </defs>
+  <!-- Mushroom stem / face -->
+  <path fill="url(#stem)" stroke="#2e1328" stroke-width="3" d="M17 34h30v14q0 10-15 10T17 48Z"/>
+  <!-- Underside gills -->
+  <ellipse cx="32" cy="34" rx="23" ry="6.5" fill="#5e2a6e" stroke="#2e1328" stroke-width="2.8"/>
+  <path d="M16 34l3 4m6-5 1 5m6-5v5m6-5-1 5m6-4-3 4" stroke="#d89be8" stroke-width="1.4" opacity=".75"/>
+  <!-- Eyes & rosy cheeks -->
+  <circle cx="25" cy="42" r="2.6" fill="#2e1328"/><circle cx="24.2" cy="41.2" r=".9" fill="#fff"/>
+  <circle cx="39" cy="42" r="2.6" fill="#2e1328"/><circle cx="38.2" cy="41.2" r=".9" fill="#fff"/>
+  <ellipse cx="20.5" cy="45.5" rx="2.4" ry="1.3" fill="#ff837c" opacity=".8"/>
+  <ellipse cx="43.5" cy="45.5" rx="2.4" ry="1.3" fill="#ff837c" opacity=".8"/>
+  <path d="M29.5 44.5q2.5 2.2 5 0" fill="none" stroke="#2e1328" stroke-width="2"/>
+  <!-- Open fake journal held in front -->
+  <path fill="#a96cf0" stroke="#2e1328" stroke-width="2.4" d="M19 48l13 2.5L45 48v10l-13 2.5L19 58Z"/>
+  <path d="M32 50.5v10" stroke="#2e1328" stroke-width="2"/>
+  <path d="m38.5 52 1.1 2.2 2.2 1.1-2.2 1.1-1.1 2.2-1.1-2.2-2.2-1.1 2.2-1.1Z" fill="#ffe27a"/>
+  <!-- Little hands -->
+  <circle cx="19" cy="52" r="3.4" fill="#ffe9bd" stroke="#2e1328" stroke-width="2.2"/>
+  <circle cx="45" cy="52" r="3.4" fill="#ffe9bd" stroke="#2e1328" stroke-width="2.2"/>
+  <!-- Vibrant mushroom cap -->
+  <path fill="url(#cap)" stroke="#2e1328" stroke-width="3.2" d="M8 32Q8 14 23 11q9-6 18 0 15 3 15 21 0 5-24 5T8 32Z"/>
+  <path d="M15 23q7-7 17-7" fill="none" stroke="#e4c2ff" stroke-width="2.6" opacity=".75"/>
+  <!-- Golden 4-point star & decorative spots on cap -->
+  <path fill="#ffe37a" d="m32 13 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <circle cx="21" cy="24" r="3.2" fill="#e6baff"/>
+  <circle cx="44" cy="24" r="3.5" fill="#ff7fa1"/>
+  <!-- Floating fake-citation paper slips -->
+  <g stroke="#2e1328" stroke-width="2.2">
+    <rect x="4" y="12" width="12" height="15" rx="2" fill="#fff7dc" transform="rotate(-7 10 19)"/>
+    <path d="M7 16.5h6M7 20h6M7 23h4" stroke="#b53b4d" stroke-width="1.6" transform="rotate(-7 10 19)"/>
+    <rect x="47" y="6" width="12" height="15" rx="2" fill="#fff7dc" transform="rotate(8 53 13)"/>
+    <path d="M50 10.5h6M50 14h6M50 17h4" stroke="#b53b4d" stroke-width="1.6" transform="rotate(8 53 13)"/>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1000" viewBox="0 0 360 500">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c96b4e"/>
+      <stop offset=".24" stop-color="#9b4651"/>
+      <stop offset=".68" stop-color="#612c43"/>
+      <stop offset="1" stop-color="#3a192f"/>
+    </linearGradient>
+    <radialGradient id="sunwash" cx=".26" cy=".06" r=".82">
+      <stop offset="0" stop-color="#ffdf8a" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#ff9b62" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#3a192f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edgeShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#281022" stop-opacity=".55"/>
+      <stop offset=".1" stop-color="#281022" stop-opacity="0"/>
+      <stop offset=".9" stop-color="#281022" stop-opacity="0"/>
+      <stop offset="1" stop-color="#281022" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="deckFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4e233b"/>
+      <stop offset="1" stop-color="#2c1226"/>
+    </linearGradient>
+    <linearGradient id="laneBed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f1529" stop-opacity=".42"/>
+      <stop offset=".5" stop-color="#58273e" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2f1529" stop-opacity=".42"/>
+    </linearGradient>
+    <pattern id="tiles" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 0h64v32H0zm32 32v32" fill="none" stroke="#36162b" stroke-opacity=".28" stroke-width="1"/>
+      <path d="M0 1.5h64M0 33.5h64" stroke="#ffcf8c" stroke-opacity=".14" stroke-width="1"/>
+      <circle cx="32" cy="16" r="1.2" fill="#f7b377" fill-opacity=".35"/>
+      <circle cx="0" cy="48" r="1.2" fill="#f7b377" fill-opacity=".35"/>
+      <circle cx="64" cy="48" r="1.2" fill="#f7b377" fill-opacity=".35"/>
+    </pattern>
+    <pattern id="sleepers" width="48" height="24" patternUnits="userSpaceOnUse">
+      <rect x="6" y="8" width="36" height="6" rx="1.5" fill="#462034" fill-opacity=".52"/>
+      <rect x="6" y="8" width="36" height="1.5" fill="#f4aa6b" fill-opacity=".22"/>
+      <rect x="12" y="0" width="2.2" height="24" fill="#d98d66" fill-opacity=".26"/>
+      <rect x="33.8" y="0" width="2.2" height="24" fill="#d98d66" fill-opacity=".26"/>
+    </pattern>
+    <pattern id="sideTrack" width="18" height="22" patternUnits="userSpaceOnUse">
+      <rect width="18" height="22" fill="#321528"/>
+      <rect x="1" y="10" width="16" height="5" rx="1" fill="#6b3441"/>
+      <rect x="1" y="10" width="16" height="1.5" fill="#b86b57" fill-opacity=".55"/>
+      <rect x="3.5" y="0" width="2.5" height="22" fill="#c97d56"/>
+      <rect x="3.5" y="0" width="1" height="22" fill="#ffe1a6" fill-opacity=".6"/>
+      <rect x="12" y="0" width="2.5" height="22" fill="#c97d56"/>
+      <rect x="12" y="0" width="1" height="22" fill="#ffe1a6" fill-opacity=".6"/>
+    </pattern>
+    <pattern id="stripe" width="18" height="12" patternUnits="userSpaceOnUse">
+      <rect width="18" height="12" fill="#34162b"/>
+      <path fill="#ffd15c" d="M0 12 8 0h7.5L7.5 12Z"/>
+      <path fill="#fff3be" fill-opacity=".45" d="M0 4 2.7 0h7.5L7.5 4Z"/>
+    </pattern>
+  </defs>
+
+  <!-- Base sunlit concrete & brick platform -->
+  <rect width="360" height="415" fill="url(#ground)"/>
+  <rect width="360" height="415" fill="url(#tiles)"/>
+
+  <!-- 5 Playable Rail Lanes (52, 116, 180, 244, 308) with subtle sleepers -->
+  <g>
+    <rect x="28" y="0" width="48" height="414" fill="url(#laneBed)"/>
+    <rect x="28" y="0" width="48" height="414" fill="url(#sleepers)"/>
+    <rect x="92" y="0" width="48" height="414" fill="url(#laneBed)"/>
+    <rect x="92" y="0" width="48" height="414" fill="url(#sleepers)"/>
+    <rect x="156" y="0" width="48" height="414" fill="url(#laneBed)"/>
+    <rect x="156" y="0" width="48" height="414" fill="url(#sleepers)"/>
+    <rect x="220" y="0" width="48" height="414" fill="url(#laneBed)"/>
+    <rect x="220" y="0" width="48" height="414" fill="url(#sleepers)"/>
+    <rect x="284" y="0" width="48" height="414" fill="url(#laneBed)"/>
+    <rect x="284" y="0" width="48" height="414" fill="url(#sleepers)"/>
+  </g>
+
+  <!-- Warm twilight sunbeams slanting across platform -->
+  <rect width="360" height="415" fill="url(#sunwash)"/>
+  <path fill="#ffdf8a" opacity=".13" d="M18 0h138L18 175zm176 0h54L18 248v-24zm148 0v62L18 350v-18Z"/>
+
+  <!-- Inlaid Dawn Line brass floor emblem & corner brackets -->
+  <g stroke="#ffd38d" fill="none" opacity=".32">
+    <path stroke-width="1.8" d="M32 92V28h68m228 64V28h-68M32 346v54h44m252-54v54h-44"/>
+    <circle cx="180" cy="206" r="54" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <path stroke-width="1.8" d="m180 156 42 50-42 50-42-50z"/>
+    <path stroke-width="1.5" fill="#ffd98a" fill-opacity=".14" d="m180 174 8 24 20 8-20 8-8 24-8-24-20-8 20-8z"/>
+  </g>
+
+  <!-- Side depth vignette -->
+  <rect width="360" height="415" fill="url(#edgeShade)"/>
+
+  <!-- Side railway tracks & brass edge rails -->
+  <path d="M0 0h18v500H0zm342 0h18v500h-18z" fill="url(#sideTrack)"/>
+  <path d="M18 0v500M342 0v500" stroke="#2c1224" stroke-width="3"/>
+  <path d="M18 0v500M342 0v500" stroke="#ffcf78" stroke-width="1.4"/>
+
+  <!-- Warm brass platform guide lamps along side walls -->
+  <g>
+    <rect x="4" y="96" width="10" height="16" rx="3" fill="#2c1224" stroke="#d98c57" stroke-width="1.2"/>
+    <rect x="6.5" y="99" width="5" height="10" rx="1.5" fill="#ffe28c"/>
+    <rect x="346" y="96" width="10" height="16" rx="3" fill="#2c1224" stroke="#d98c57" stroke-width="1.2"/>
+    <rect x="348.5" y="99" width="5" height="10" rx="1.5" fill="#ffe28c"/>
+    <rect x="4" y="294" width="10" height="16" rx="3" fill="#2c1224" stroke="#d98c57" stroke-width="1.2"/>
+    <rect x="6.5" y="297" width="5" height="10" rx="1.5" fill="#83fff0"/>
+    <rect x="346" y="294" width="10" height="16" rx="3" fill="#2c1224" stroke="#d98c57" stroke-width="1.2"/>
+    <rect x="348.5" y="297" width="5" height="10" rx="1.5" fill="#83fff0"/>
+  </g>
+
+  <!-- Defense barricade & pilot rail deck -->
+  <rect x="18" y="424" width="324" height="76" fill="url(#deckFloor)"/>
+  <rect x="18" y="412" width="324" height="15" fill="#2c1224"/>
+  <rect x="18" y="414" width="324" height="10" fill="url(#stripe)"/>
+  <line x1="18" y1="412" x2="342" y2="412" stroke="#ffe196" stroke-width="1.2"/>
+  <line x1="18" y1="427" x2="342" y2="427" stroke="#f09a56" stroke-opacity=".55" stroke-width="1.2"/>
+
+  <!-- Pilot rail position markers for the 5 lanes -->
+  <g fill="#f7b26b" opacity=".5">
+    <rect x="48" y="431" width="8" height="3" rx="1"/>
+    <rect x="112" y="431" width="8" height="3" rx="1"/>
+    <rect x="174" y="431" width="12" height="3" rx="1" fill="#ffd966"/>
+    <rect x="240" y="431" width="8" height="3" rx="1"/>
+    <rect x="304" y="431" width="8" height="3" rx="1"/>
+  </g>
+  <path d="M24 475h312" stroke="#f5a75f" stroke-opacity=".5" stroke-dasharray="5 5" stroke-width="1.8"/>
+</svg>

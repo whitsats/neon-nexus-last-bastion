@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="shell" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#ff8d78"/>
+      <stop offset=".48" stop-color="#f25059"/>
+      <stop offset="1" stop-color="#9e2444"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d4455e"/>
+      <stop offset="1" stop-color="#721e3e"/>
+    </linearGradient>
+    <linearGradient id="fang" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9db"/>
+      <stop offset="1" stop-color="#ffd085"/>
+    </linearGradient>
+  </defs>
+  <!-- Segmented tail crest -->
+  <path fill="url(#tail)" stroke="#2e1328" stroke-width="3.2" d="M21 28Q7 14 24 4q-1 10 15 9 19 1 15 21l-9 11Z"/>
+  <path d="M19 22q14 5 18-9m-7 14q15 1 16-10" fill="none" stroke="#ff9a8a" stroke-opacity=".65" stroke-width="1.8"/>
+  <!-- Side claws & syringe stinger -->
+  <path fill="url(#fang)" stroke="#2e1328" stroke-width="3" d="M17 29 4 21l4 17 11 4M47 29l13-8-4 17-11 4M26 48l6 13 6-13"/>
+  <!-- Main armored carapace -->
+  <path fill="url(#shell)" stroke="#2e1328" stroke-width="3.2" d="M12 36Q12 18 32 19T52 36Q52 52 32 53T12 36Z"/>
+  <!-- Specular highlight -->
+  <path d="M19 25q6-4 14-3" fill="none" stroke="#ffd8c7" stroke-width="2.6" opacity=".85"/>
+  <!-- Visor faceplate -->
+  <path fill="#38152d" stroke="#2e1328" stroke-width="2.2" d="M16 36q3-5 16 2 13-7 16-2 2 12-16 12T16 36Z"/>
+  <!-- Glowing eyes -->
+  <path d="m21 39 5 2.2m17-2.2-5 2.2" stroke="#ffe47a" stroke-width="2.8"/>
+  <circle cx="24" cy="40" r="1.4" fill="#fffdf0"/>
+  <circle cx="40" cy="40" r="1.4" fill="#fffdf0"/>
+  <!-- Injection cross sigil -->
+  <path d="M27.5 28h9M32 23.5v9" stroke="#2e1328" stroke-width="5.2"/>
+  <path d="M27.5 28h9M32 23.5v9" stroke="#fff7d4" stroke-width="2.8"/>
+</svg>

@@ -1,0 +1,29 @@
+# Operating system and editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Runtime and test output
+*.log
+*.tmp
+*.temp
+coverage/
+playwright-report/
+test-results/
+
+# JavaScript dependencies and local tooling
+node_modules/
+.npm/
+.pnpm-store/
+
+# Permission diagnostics and recovery artifacts
+acl-recovery/
+_acl-recovery/
+
+# Local environment and agent config
+.env
+.env.*
+!.env.example
+AGENTS.md

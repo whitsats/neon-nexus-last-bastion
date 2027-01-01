@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#402036">
+  <title>曙光防线 · 从信号前哨到共识核心</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 1 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="train" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="4"/><path d="M4 12h16M12 6v6M8 18l-3 4m11-4 3 4M8 21h8M8 15h.5m7 0h.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 .5M5 13l4 .5"/></symbol>
+    <symbol id="terminus" viewBox="0 0 76 48">
+      <path d="M2 4h12l20 20-20 20H2M2 14h19l10 10-10 10H2M2 24h72"/>
+      <path d="M42 8h18l9 16-9 16H42l-9-16Z" fill="#102840" stroke="#ffbd61" stroke-width="3"/>
+      <path d="M44 14h14l6 10-6 10H44l-6-10Z"/><circle cx="51" cy="24" r="5" fill="#ffbd61" stroke="none"/>
+    </symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7" stroke-width="3.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path stroke-width="4" d="m4 12 5 5 10-11"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path stroke-width="5" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="nut" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="rail" viewBox="0 0 24 24"><path d="M12 22V3m-5 6 5-6 5 6M4 18h4m8 0h4M4 13h4m8 0h4"/></symbol>
+    <symbol id="fan" viewBox="0 0 24 24"><path d="m9 20-6-11m12 11 6-11M12 18V2m-3 4 3-4 3 4M2 14l1-5 5 1m8 0 5-1 1 5"/></symbol>
+    <symbol id="bounce" viewBox="0 0 24 24"><path d="m3 21 16-6L5 9l14-6m-5-1 5 1-2 5"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="15" r="2"/></symbol>
+    <symbol id="burst" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/><path d="M5 5 6 6m12 12 1 1m-14 0 1-1M18 6l1-1"/></symbol>
+    <symbol id="guard" viewBox="0 0 24 24"><path d="M3 6q5 0 9-4 4 4 9 4-1 12-9 16Q4 18 3 6Z"/><path d="M12 17V8m-4 4 4-4 4 4"/></symbol>
+    <symbol id="frost" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4m12 14-1-4 4-2M6 19l1-4-4-2m18-2-4-2 1-4"/></symbol>
+    <symbol id="rush" viewBox="0 0 24 24"><path d="m3 15 9-6 9 6M3 9l9-6 9 6M3 21l9-6 9 6" stroke-width="3"/></symbol>
+  </svg>
+  <main>
+    <section id="station" aria-label="出发站台">
+      <header class="mast">
+        <h1 id="brand"><span><svg class="icon"><use href="#train"/></svg></span>曙光防线</h1>
+        <button id="pick-pass" hidden><svg class="icon"><use href="#train"/></svg>试玩换票</button>
+        <div class="mast-tools"><button id="talents"><svg class="icon"><use href="#bolt"/></svg>核心技能树</button><button id="help"><svg class="icon"><use href="#book"/></svg>作战指南</button></div>
+      </header>
+      <div class="departure">
+        <div class="platform"><div class="actor"><img id="figure" alt=""></div><div id="sign"><b id="name"></b><span id="role"></span></div></div>
+        <section class="ticket" aria-label="出发车票">
+          <div class="route">
+            <div id="modes" role="group" aria-label="作战模式"><button id="campaign-tab">主线战役</button><button id="trial-tab">道岔试炼</button></div>
+            <span class="line"></span><button id="seed-mode" hidden></button>
+            <button id="logbook"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>成长</button>
+            <button id="shop"><svg class="icon"><use href="#nut"/></svg>工坊 <span id="parts"></span></button>
+          </div>
+          <div class="paper">
+            <div id="lines" role="group" aria-label="选择车站"></div>
+            <div class="itinerary"><p id="brief" aria-live="polite"></p><button id="chapter" hidden></button></div>
+            <p id="route-rule"></p><div class="perforation"></div>
+            <div id="crew" role="group" aria-label="选择搭档"></div>
+            <p id="talent" aria-live="polite"></p>
+            <div id="kit" role="group" aria-label="改装主副武器和自动技能"></div>
+            <button id="start" class="gold" disabled><span id="depart">整备中…</span><svg class="icon"><use href="#go"/></svg></button>
+            <p id="problem" role="alert" hidden></p><noscript>请启用 JavaScript。</noscript>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="battle" hidden aria-label="道岔战斗">
+      <div class="cab">
+        <div class="head">
+          <div class="row"><strong id="wave"></strong><span id="score"></span><button id="pause" aria-label="暂停战斗"><svg class="icon"><use href="#pause-icon"/></svg></button></div>
+          <div class="health"><span id="life"></span><div class="gauge"><i id="health"></i></div><span id="level"></span></div>
+          <div id="xp-bar"></div>
+        </div>
+        <canvas width="720" height="1000" id="arena" aria-label="左右移动，射击、技能和搭档自动触发。Q 左冲，E 右冲，圈内出现金色闪字时冲刺可完美闪避。青色轨迹为列车范围，空格、4 或列车键手动发车。"></canvas>
+        <div class="deck">
+          <div class="instrument"><strong id="weapon"></strong><span class="voltage"><svg class="icon"><use href="#bolt"/></svg><span class="gauge"><i id="charge"></i></span><b id="power"></b></span></div>
+          <div class="drive">
+            <button class="dash" id="dash-left" aria-keyshortcuts="Q" aria-label="向左冲刺" title="Q · 左冲"><svg class="icon" aria-hidden="true"><use href="#go"/></svg><b>左冲</b><kbd>Q</kbd></button>
+            <button class="dash" id="dash-right" aria-keyshortcuts="E" aria-label="向右冲刺" title="E · 右冲"><svg class="icon" aria-hidden="true"><use href="#go"/></svg><b>右冲</b><kbd>E</kbd></button>
+            <div id="stick" role="slider" tabindex="0" aria-label="左右移动，按住方向键移动，松手停止" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" aria-valuetext="停止">
+              <svg class="icon" aria-hidden="true"><use href="#go"/></svg><i aria-hidden="true"></i><svg class="icon" aria-hidden="true"><use href="#go"/></svg>
+            </div>
+          </div>
+          <div id="keys">
+            <div id="auto"><strong id="auto-log" role="status">自动协战</strong><div id="auto-slots"></div></div>
+            <button class="key" data-key="support" id="support" aria-keyshortcuts="Space 4" title="横移瞄准青轨，按空格或 4 发车">
+              <svg class="icon" aria-hidden="true"><use href="#train"/></svg>
+              <span><b id="train-state">列车</b><small id="train-cue"></small></span><kbd>空格/4</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="route"><svg class="icon"><use href="#train"/></svg><span id="context"></span><span class="line"></span><span id="badge"></span></div>
+    <div class="paper"><h2 id="panel-title"></h2><div id="detail"></div><div id="options"></div></div>
+  </dialog>
+</body>
+</html>
