@@ -1,11 +1,12 @@
 // Zero-dependency procedural Web Audio SFX engine for Dawn Line.
-// Completely lazy-initialized on user gesture, silent when muted or unsupported,
-// and never accesses storage in playtest mode.
+// Shares a single lazy-initialized AudioContext with bgm.js, silent when muted
+// or unsupported, and never accesses storage in playtest mode.
 
 let ctx = null;
 let muted = false;
 let lastShotAt = 0;
 let lastHitAt = 0;
+const unlockListeners = new Set();
 
 export function isMuted() {
   return muted;
@@ -16,21 +17,46 @@ export function setMuted(value) {
   return muted;
 }
 
-function audio() {
-  if (muted) return null;
+export function onAudioUnlock(fn) {
+  unlockListeners.add(fn);
+  return () => unlockListeners.delete(fn);
+}
+
+export function getAudioContext(create = true) {
   const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
   if (!AC) return null;
-  if (!ctx) {
+  if (!ctx && create) {
     try { ctx = new AC(); } catch { return null; }
   }
-  if (ctx.state === 'suspended') {
-    ctx.resume().catch(() => {});
+  return ctx;
+}
+
+function notifyUnlock(c) {
+  if (!c || c.state !== 'running') return;
+  for (const fn of unlockListeners) {
+    try { fn(c); } catch { /* Ignore audio listener glitches. */ }
   }
-  return ctx.state === 'running' ? ctx : null;
 }
 
 export function unlockAudio() {
-  audio();
+  const c = getAudioContext(true);
+  if (!c) return null;
+  if (c.state === 'running') {
+    notifyUnlock(c);
+    return c;
+  }
+  if (c.state === 'suspended') {
+    c.resume().then(() => notifyUnlock(c)).catch(() => {});
+  }
+  return c;
+}
+
+function audio() {
+  if (muted) return null;
+  const c = getAudioContext(true);
+  if (!c) return null;
+  if (c.state === 'suspended') c.resume().then(() => notifyUnlock(c)).catch(() => {});
+  return c.state === 'running' ? c : null;
 }
 
 function tone(freq, endFreq, dur, type = 'triangle', gain = 0.08, delay = 0) {

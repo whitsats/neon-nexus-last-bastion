@@ -12,14 +12,19 @@ import { practiceReport } from './campaign/comparison.js';
 import { tagNames } from './campaign/ring.js';
 import { checkpoint, viewportMeter } from './playtest.js';
 import { sfx, isMuted, setMuted, unlockAudio } from './sfx.js';
+import { bgm } from './bgm.js';
 
 const $=id=>document.getElementById(id);
 const rootMain=document.querySelector('main');
 const hud={};
 const icon=id=>`<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const text=(id,value)=>{ const el=hud[id]??$(id); if(el.textContent!==value) el.textContent=value; };
-const sfxControl=()=>`<div class="sfx-bar"><span><strong>战斗音效</strong>　电子合成音（快捷键 M）</span><button id="sfx-toggle" type="button" aria-pressed="${isMuted()}">${isMuted()?'已静音 · 开启':'开启中 · 静音'}</button></div>`;
+const sfxControl=()=>{
+  const t=bgm.track();
+  return `<div class="sfx-bar"><div class="sfx-info"><strong id="bgm-title">♪ ${t.name}</strong><small id="bgm-mood">${t.mood} · 音乐 B / 静音 M</small></div><div class="sfx-actions"><button id="bgm-next" type="button">换曲</button><button id="bgm-toggle" type="button" aria-pressed="${bgm.isMuted()}">${bgm.isMuted()?'音乐关':'音乐开'}</button><button id="sfx-toggle" type="button" aria-pressed="${isMuted()}">${isMuted()?'音效关':'音效开'}</button></div></div>`;
+};
 const MUTE_KEY='dawn.junction.muted.v1';
+const BGM_MUTE_KEY='dawn.junction.bgmMuted.v1';
 const dialog=$('panel'), arena=$('arena'), ctx=arena.getContext('2d',{alpha:false});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const params=new URLSearchParams(location.search);
@@ -29,6 +34,7 @@ if(!playtest) {
   try {
     storage=window.localStorage;
     if(storage.getItem(MUTE_KEY)==='1') setMuted(true);
+    if(storage.getItem(BGM_MUTE_KEY)==='1') bgm.setMuted(true);
   } catch { /* Private file contexts may deny access. */ }
 }
 let storageIssue='';
@@ -332,7 +338,7 @@ function paintGuide() {
 }
 function guide() {
   if(campaign()) {
-    modal('作战指南',`${fieldGuide()}${controlTips()}
+    modal('作战指南',`${fieldGuide()}${sfxControl()}${controlTips()}
     <p class="tip"><strong>移动瞄准</strong>　横移到敌人下方自动射击，漏掉一只扣 20 生命。本站 ${line().waves} 波，限时 ${stage().victory.timeLimit} 秒，停站修复 12 生命。</p>
     ${chapterGuide(stage())??(stage().zoneNumber===2?`<p class="tip">${rotTip}</p><p class="tip">${tideTip}</p><p class="tip">${ambushTip}</p>
     <p class="tip">${floodTip}</p><p class="tip">${pinTip}</p><p class="tip">${sacTip}</p>
@@ -348,7 +354,7 @@ function guide() {
     return;
   }
   modal('作战指南',`
-    ${controlTips()}
+    ${sfxControl()}${controlTips()}
     <p class="tip"><strong>自动射击</strong>　紫环是真身，分身不伤防线也不给经验。</p>
     <p class="tip">${beaconTip}</p>
     <p class="tip">${pairTip}</p>
@@ -618,18 +624,61 @@ function stationView() {
 function selectCrew(i) {
   profile.crew=i; persist(); sfx.click(); stationView(); $('crew').children[i].focus({preventScroll:true});
 }
-function toggleAudio() {
-  const next=setMuted(!isMuted());
-  if(!playtest) { try { storage?.setItem(MUTE_KEY,next?'1':'0'); } catch {} }
-  const btn=$('sfx-toggle');
-  if(btn) {
-    btn.setAttribute('aria-pressed',String(next));
-    btn.textContent=next?'已静音 · 开启':'开启中 · 静音';
+function persistAudio() {
+  if(playtest) return;
+  try {
+    storage?.setItem(MUTE_KEY,isMuted()?'1':'0');
+    storage?.setItem(BGM_MUTE_KEY,bgm.isMuted()?'1':'0');
+  } catch {}
+}
+function refreshAudioBar() {
+  const t=bgm.track();
+  const title=$('bgm-title'), mood=$('bgm-mood');
+  if(title) title.textContent=`♪ ${t.name}`;
+  if(mood) mood.textContent=`${t.mood} · 音乐 B / 静音 M`;
+  const bBtn=$('bgm-toggle');
+  if(bBtn) {
+    bBtn.setAttribute('aria-pressed',String(bgm.isMuted()));
+    bBtn.textContent=bgm.isMuted()?'音乐关':'音乐开';
   }
+  const sBtn=$('sfx-toggle');
+  if(sBtn) {
+    sBtn.setAttribute('aria-pressed',String(isMuted()));
+    sBtn.textContent=isMuted()?'音效关':'音效开';
+  }
+}
+function toggleSfx() {
+  unlockAudio();
+  const next=setMuted(!isMuted());
+  persistAudio();
+  refreshAudioBar();
   if(!next) sfx.click();
+}
+function toggleBgm() {
+  unlockAudio();
+  bgm.setMuted(!bgm.isMuted());
+  persistAudio();
+  refreshAudioBar();
+}
+function cycleBgm() {
+  unlockAudio();
+  if(bgm.isMuted()) { bgm.setMuted(false); persistAudio(); }
+  bgm.nextTrack();
+  sfx.click();
+  refreshAudioBar();
+}
+function toggleMasterAudio() {
+  unlockAudio();
+  const muteAll=!isMuted() || !bgm.isMuted();
+  setMuted(muteAll);
+  bgm.setMuted(muteAll);
+  persistAudio();
+  refreshAudioBar();
+  if(!muteAll) sfx.click();
 }
 function station() {
   resetInput(); game=null; meter=null; close(); $('battle').hidden=true; $('station').hidden=false;
+  bgm.setAutoContext({inBattle:false}); bgm.setDucked(false);
   stationView(); $('start').focus({preventScroll:true});
 }
 const trialLabel=arena.getAttribute('aria-label');
@@ -640,6 +689,8 @@ function depart(seed=replay??freshSeed(),mission=campaign()?{levelId:progress.se
   replay=null;
   resetInput(); close(); game=start(profile,seed,mission);
   lastAudio={hp:game.rt.hp,kills:0,casts:0,perfects:0,bullets:0};
+  bgm.setAutoContext({inBattle:true,level:mission?game.campaign.level:null,trialIndex:profile.line});
+  bgm.setDucked(false);
   rootMain.dataset.zone=mission?String(game.campaign.level.zoneNumber):'1';
   if(playtest) meter=viewportMeter();
   if(previous) game.previousPractice=previous;
@@ -1113,9 +1164,10 @@ function sync() {
   refresh();
   const s=game;
   switch(s.rt.mode) {
-    case 'RUNNING': if(dialog.open) { close(); resetInput(); } break;
-    case 'LEVEL_UP': upgrade(); break;
+    case 'RUNNING': bgm.setDucked(false); if(dialog.open) { close(); resetInput(); } break;
+    case 'LEVEL_UP': bgm.setDucked(true); upgrade(); break;
     case 'WAVE_BREAK': {
+      bgm.setDucked(true);
       if(s.campaign) {
         const c=s.campaign, next=s.rt.wave+1;
         const reminder=waveHint(s);
@@ -1132,13 +1184,14 @@ function sync() {
       break;
     }
     case 'PAUSED':
+      bgm.setDucked(true);
       modal('战斗暂停',`${frameReport()}${controlTips()}${sfxControl()}<p>${s.risk?`押运 · ${s.risk.name}：${s.risk.note}`:line().brief}</p>${battleNotes(s)}
         <div class="shot-note">${shotDiagram(s.shot)}<span>${SHOTS[s.shot].link}：${SHOTS[s.shot].effect}。</span></div>
         ${s.skills.map(id=>`<p class="tip"><strong>${SKILLS[id].name} · ${action(s,id).cost} 能量 · ${action(s,id).reason || '待命'}</strong>　${SKILLS[id].hint}</p>`).join('')}
         <p class="tip"><strong>${s.crew.skill} · 本波剩 ${s.protocols} 次</strong>　${protocolHint(s.crew)}</p>${dashReport(s)}${buildInfo()}<p>种子 ${s.rt.seed}</p>`,
         [['继续战斗',toggle,'gold resume'],['放弃本局，不带回零件',station,'back']],line().name,`第 ${s.rt.wave} 波`);
       break;
-    case 'RUN_OVER': if(s.result==='victory') sfx.victory(); else sfx.defeat(); result(); break;
+    case 'RUN_OVER': bgm.setDucked(true); if(s.result==='victory') sfx.victory(); else sfx.defeat(); result(); break;
   }
 }
 function launch() { unlockAudio(); if(game && cast(game,'support')) { sfx.train(); sync(); } }
@@ -1199,7 +1252,8 @@ dialog.addEventListener('cancel',e=>{
 window.addEventListener('keydown',e=>{
   if(e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
   const k=e.key.toLowerCase();
-  if(k==='m') { e.preventDefault(); toggleAudio(); return; }
+  if(k==='m') { e.preventDefault(); toggleMasterAudio(); return; }
+  if(k==='b') { e.preventDefault(); toggleBgm(); return; }
   if(!game) {
     if(!dialog.open && ['arrowleft','arrowright'].includes(k)) selectCrew((profile.crew+(k==='arrowleft'?3:1))%4);
     return;
@@ -1214,7 +1268,8 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{ if(held.delete(e.key.toLowerCase())) syncKeyboard(); });
 function leave() { resetInput(); if(game?.rt.mode==='RUNNING') toggle(); }
 window.addEventListener('blur',leave);
-document.addEventListener('visibilitychange',()=>{ if(document.hidden) leave(); });
+document.addEventListener('visibilitychange',()=>{ bgm.setHidden(document.hidden); if(document.hidden) leave(); });
+window.addEventListener('pointerdown',()=>{ if(!isMuted() || !bgm.isMuted()) unlockAudio(); },{passive:true,capture:true});
 $('help').onclick=guide; $('talents').onclick=talentPanel; $('shop').onclick=workshop; $('pause').onclick=toggle;
 $('logbook').onclick=logbook;
 for(const mode of ['campaign','trial']) $(`${mode}-tab`).onclick=()=>{
@@ -1223,7 +1278,9 @@ for(const mode of ['campaign','trial']) $(`${mode}-tab`).onclick=()=>{
 $('seed-mode').onclick=()=>{ replay=null; stationView(); $('start').focus({preventScroll:true}); };
 $('start').onclick=()=>art?firstDeparture():location.reload();
 $('detail').addEventListener('click',e=>{
-  if(e.target.id==='sfx-toggle') toggleAudio();
+  if(e.target.id==='sfx-toggle') toggleSfx();
+  else if(e.target.id==='bgm-toggle') toggleBgm();
+  else if(e.target.id==='bgm-next') cycleBgm();
   else if(playtest && e.target.id==='copy-frames') copyFrames();
 });
 if(playtest) {
